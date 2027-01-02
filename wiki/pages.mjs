@@ -85,6 +85,7 @@ export function site(lang, { icon, portrait, looks, solid, side, version }) {
     if (r.loose && r.slots.filter(Boolean).length > 1) notes.push(t.loose);
     if (r.time) notes.push(`${number(r.time)} ${t.time}`);
     if (r.xp) notes.push(`${number(r.xp)} ${t.xp}`);
+    if (r.pot) notes.push(`<a href="${urlOf('foodandfestivities:copper_pot')}">${t.pot}</a>`);
     if (r.back?.length) notes.push(`${t.back}: ${[...new Set(r.back)].map((id) => label(id).toLowerCase()).join(', ')}`);
     if (r.result.effect) notes.push(`${escape(L(r.result.effect.name))}, ${number(r.result.effect.seconds)} s`);
     for (const m of r.needs) notes.push(`${t.needs} <a href="${modUrl(m)}">${escape(byId[m].name)}</a>`);

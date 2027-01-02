@@ -11,6 +11,14 @@ import { full, json, list, split, tag, text } from './vault.mjs';
 
 const root = new URL('../', import.meta.url);
 const source = (path) => (existsSync(new URL(path, root)) ? readFileSync(new URL(path, root), 'utf8') : '');
+/** Reads every `start` of a source file, and stops the build when the mod writes them in a way the pattern doesn't know. */
+const entries = (path, start, pattern) => {
+  const code = source(path);
+  const found = [...code.matchAll(pattern)];
+  const all = code.split(start).length - 1;
+  if (!all || found.length !== all) throw Error(`The wiki reads ${found.length} of ${all} entries "${start}" in ${path}`);
+  return found;
+};
 const both = (pl, en) => ({ pl, en });
 
 /* ---------------------------------------------------------------- items */
@@ -154,8 +162,10 @@ for (const tab of carpentry)
     add('furnitureanddecor', { station: 'carpentry', slots: slots.map((s) => (s.length ? slot(s) : null)), result: { id: 'furnitureanddecor:' + id, count }, tab: both(tab.pl, tab.en) });
 
 const jobs = ['baking', 'frying', 'cooking'];
-for (const [, station, job, slots, output, count, returns] of source('mods/foodandfestivities/mod/src/generated.rs').matchAll(
-  /Recipe\{station:"(\w+)",job:(\d),slots:\[(.*?)\],output:"([^"]+)",count:(\d+),returns:&\[(.*?)\]\}/g,
+for (const [, station, job, slots, output, count, returns, pot] of entries(
+  'mods/foodandfestivities/mod/src/generated.rs',
+  'Recipe{station:',
+  /Recipe\{station:"(\w+)",job:(\d),slots:\[(.*?)\],output:"([^"]+)",count:(\d+),returns:&\[(.*?)\],pot:(true|false)\}/g,
 )) {
   const ids = (t) => [...t.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
   add('foodandfestivities', {
@@ -163,6 +173,7 @@ for (const [, station, job, slots, output, count, returns] of source('mods/fooda
     slots: [...slots.matchAll(/&\[([^\]]*)\]/g)].map(([, t]) => (ids(t).length ? slot(ids(t)) : null)),
     result: { id: output, count: +count },
     back: ids(returns),
+    pot: pot === 'true',
   });
 }
 
@@ -256,7 +267,7 @@ export const achievements = achievementTree
 
 /* ----------------------------------------------------- mods in company */
 
-export const companions = [...source('shared/companions.rs').matchAll(/^ {4}link\(\s*"(\w+)",\s*"(\w+)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)",?\s*\)/gm)]
+export const companions = entries('shared/companions.rs', '\n    link(', /^ {4}link\(\s*"(\w+)",\s*"(\w+)",\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)",?\s*\)/gm)
   .map(([, owner, other, en, pl]) => ({ owner, other, text: both(pl, en) }))
   .filter((l) => byId[l.owner] && byId[l.other]);
 
@@ -275,7 +286,7 @@ const baits = [
 ];
 /** The album of Angler: where each species lives, how rare and how long it is, what it likes. */
 export const fish = [
-  ...[...source('mods/angler/mod/src/catalog.rs').matchAll(/Species\{id:"([^"]+)",dim:(\d),habitats:(\d+),weight:(\d+),bait:(\d),mm:\((\d+),(\d+)\)/g)].map(
+  ...entries('mods/angler/mod/src/catalog.rs', 'Species{id:', /Species\{id:"([^"]+)",dim:(\d),habitats:(\d+),weight:(\d+),bait:(\d),mm:\((\d+),(\d+)\)/g).map(
     ([, id, dim, habitats, weight, bait, low, high]) => ({ id, dim: +dim, weight: +weight, bait: baits[dim]?.[bait], cm: [low / 10, high / 10], where: (waters[dim] ?? []).filter((w, i) => w && (habitats >> i) & 1) }),
   ),
   ...['greenland_shark', 'wolffish', 'anglerfish', 'glow_fish', 'blind_fish', 'pickled_carp', 'spinefish', 'mothers_leech'].flatMap((id) => {
