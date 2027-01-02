@@ -210,8 +210,20 @@ impl Menu {
         true
     }
 
+    /// Keeps the button just pressed for the return. A change between the menu's own pages has
+    /// other buttons, and after Resume or Disconnect the next pause starts anew.
+    fn leave(&mut self, page: Page, selected: Option<usize>) {
+        if self.submenu == (page == Page::Submenu)
+            && !matches!(self.pending, Some(Action::Resume | Action::Disconnect))
+        {
+            self.left = selected;
+        }
+    }
+
+    /// Another screen opens over the menu, which comes back on the same page.
     fn close(&mut self) {
         *self = Self {
+            submenu: self.submenu,
             focus: self.left,
             ..Self::default()
         };
@@ -244,6 +256,15 @@ pub fn closing(id: &str) {
 }
 
 pub fn frame(host: &mut dyn ClientHost) {
+    // Every page opened from the submenu leads back to it, a world to the first page.
+    let submenu = screens().title.submenu;
+    if submenu
+        && host
+            .current_screen()
+            .is_none_or(|s| Page::from(&s.id) == Some(Page::Pause))
+    {
+        screens().title = Menu::default();
+    }
     // Input hooks have a read-only host. Commit one action next frame, only
     // while the originating screen is on top. Never hold the lock during
     // dispatch: close_screen synchronously sends Escape and screen_closing.
@@ -683,12 +704,8 @@ fn navigate(
                     .and_then(|w| page.button(w, &cfg))
             };
             let play = !repeat && menu.activate(action);
-            // The next pause starts anew, and a submenu always returns to its first page.
-            if play
-                && page != Page::Submenu
-                && !matches!(menu.pending, Some(Action::Resume | Action::Disconnect))
-            {
-                menu.left = selected;
+            if play {
+                menu.leave(page, selected);
             }
             drop(state);
             if play {
@@ -826,6 +843,48 @@ mod tests {
         // A screen left with the mouse keeps nothing.
         menu.close();
         assert_eq!(menu.focus, None);
+    }
+
+    #[test]
+    fn only_a_button_that_leads_back_is_kept() {
+        let cfg = fixture();
+        for (page, action, kept) in [
+            (Page::Title, Page::Title.action("options", &cfg), true),
+            (Page::Submenu, Page::Submenu.action("options", &cfg), true),
+            (Page::Pause, Some(Action::Vanilla), true),
+            (Page::Submenu, Some(Action::Vanilla), false),
+            (Page::Title, Some(Action::Open(Page::Submenu)), false),
+            (Page::Submenu, Some(Action::Open(Page::Title)), false),
+            (Page::Pause, Some(Action::Resume), false),
+            (Page::Pause, Some(Action::Disconnect), false),
+        ] {
+            let mut menu = Menu {
+                submenu: page == Page::Submenu,
+                ..Menu::default()
+            };
+            assert!(menu.activate(action));
+            menu.leave(page, Some(2));
+            assert_eq!(menu.left.is_some(), kept);
+        }
+    }
+
+    #[test]
+    fn a_page_opened_from_the_submenu_returns_to_it() {
+        let mut cfg = fixture();
+        cfg.stock = false;
+        let mut state = Screens {
+            enabled: true,
+            ..Screens::default()
+        };
+        assert!(state.title.activate(Some(Action::Open(Page::Submenu))));
+        let options = Page::Submenu.action("options", &cfg);
+        assert!(options.is_some() && state.title.activate(options));
+        state.title.close();
+        assert_eq!(state.active(Page::Title, &cfg), Some(Page::Submenu));
+        // Back still leads to the first page, which then stays.
+        assert!(state.title.activate(Page::Submenu.action("back", &cfg)));
+        state.title.close();
+        assert_eq!(state.active(Page::Title, &cfg), Some(Page::Title));
     }
 
     #[test]
