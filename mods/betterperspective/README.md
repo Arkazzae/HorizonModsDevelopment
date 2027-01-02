@@ -1,29 +1,25 @@
 # ![Better Perspective](../../docs/banners/betterperspective.png)
 
 A free third-person camera for Horizon. Install `betterperspective.hmod` on
-the client for the camera. Handcrafted adds 3D models for held items.
-Dynamics animates players in first and third person.
+the client for the camera. The resource pack Dynamics animates players in
+first and third person.
 
 ![Third-person view of a player drinking hot cocoa by the fireplace](../../docs/betterperspective.webp)
 
 *Captured in Horizon with [Skyreach](../skyreach) and [Furniture & Decor](../furnitureanddecor).*
 
-## Resource packs
+## Resource pack
 
-Copy either ZIP or both into the client's `resourcepacks/` folder. Enable
-them in **Options → Resource Packs** in either order. Changes take effect
-when the game reloads resources. If you have an older Better Perspective,
-replace its `.hmod` and rebuild native mods in the launcher first.
+Copy `dynamics.zip` into the client's `resourcepacks/` folder and enable it
+in **Options → Resource Packs**. Changes take effect when the game reloads
+resources. If you have an older Better Perspective, replace its `.hmod` and
+rebuild native mods in the launcher first.
 
-| Pack | What it adds | Requires |
-| --- | --- | --- |
-| Handcrafted (`handcrafted.zip`) | 36 vanilla foods and drinks in either hand, the dishes of [Food & Festivities](../foodandfestivities) and the rods, tackle and fish of [Angler](../angler). Inventory icons keep their original appearance. | No mods |
-| Dynamics (`dynamics.zip`) | Hands, body motion, combat, tool use, meals and gestures. The client animates the items you already have. | Better Perspective |
-
-With both packs active, food gets smaller with each bite, bottles empty
-and portions lift off plates. The camera works with both packs disabled.
-Install [Food & Festivities](../foodandfestivities) on the host and clients
-for its extra meals and drinks.
+Dynamics adds hands, body motion, combat, tool use, meals and gestures. It
+animates the items you already have, flat as the game draws them, and it
+requires Better Perspective. The camera works without it. Install
+[Food & Festivities](../foodandfestivities) on the host and clients for its
+extra meals and drinks.
 
 ## Camera and controls
 
@@ -105,24 +101,13 @@ The last five settings take effect with **Dynamics** enabled.
 
 ## Food and drinks
 
-With both packs enabled, the player's own skin holds the food in first person. Snacks have three
-bites. Drinks tilt and empty, bowls use both hands and the free hand
-picks food off a plate. Timing follows the active item's use duration.
-In third person the local player's head, arms and elbows follow the
-meal. The held model stays whole in third person.
+With Dynamics, the player's own skin holds the food in first person. Both
+hands lift a bowl and drinks tilt. Timing follows the active item's use
+duration. In third person the local player's head, arms and elbows follow
+the meal. Food keeps its icon until the last bite, as in the game.
 
-| First person | Third person |
-| --- | --- |
-| ![Both hands holding a bowl of borscht in the kitchen](../../docs/betterperspective-borscht.webp) | ![A player lifting a dumpling from a plate to their mouth](../../docs/betterperspective-pierogi.webp) |
-
-Dynamics covers 43 vanilla items, 51 from Food & Festivities and all
-29 edible [Angler](../angler) catches. Each catch keeps its shape
-and markings through three bites.
-Cake stays a placed block. Drinkable potions share a blue bottle in
-first person and keep the game's tint in third person. Handcrafted supplies
-the held models. A higher-priority pack
-that replaces the same item definitions can override them.
-Turning off food and drink animations leaves the 3D models in hand.
+Dynamics covers 43 vanilla items, 59 from Food & Festivities and all
+29 edible [Angler](../angler) catches. Cake stays a placed block.
 
 ## Feeding and equipment
 
@@ -152,13 +137,17 @@ tools/betterperspective pack
 tools/betterperspective test
 ```
 
-The pack command writes `dist/betterperspective.hmod`, `dist/handcrafted.zip`
-and `dist/dynamics.zip`. Both commands check all three archives and
-run the Rust tests. Use `tools/resourcepacks pack` and `tools/resourcepacks test`
-to rebuild and check just the ZIPs with Node.js and Python.
+The pack command writes `dist/betterperspective.hmod` and `dist/dynamics.zip`.
+Both commands check the archives and run the Rust tests. Use
+`tools/resourcepacks pack` and `tools/resourcepacks test` to rebuild and check
+just the resource pack with Node.js and Python.
+
+The 3D models for held items rest for now, so that everything in the hand looks
+like the game. `tools/resourcepacks` still checks them, because the motion of the
+meals refers to their parts, but it writes no ZIP with them.
 
 Edit [clips.json](../../resourcepacks/clips.json) for tool and gesture
 keyframes. The [generator](design/build.mjs) reads the shared food designs
 and samples their motion curves into 61 poses per item. The mod reads
 the animation data on resource reload and handles playback, movement and
-arm poses. Changes to the data only require updating the ZIPs.
+arm poses. Changes to the data only require updating the ZIP.

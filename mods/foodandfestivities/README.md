@@ -248,9 +248,7 @@ Bone meal works on all of these, except for lemons that are still in blossom.
 Shears take grass and acacia leaves without the extra drop.
 
 Everlasting candy is available in creative. Recipes finish immediately.
-Dishes look flat, like the game's own food. Enable the
-[Handcrafted](../betterperspective#resource-packs) resource pack to see them in 3D
-in the hand and on tables. For meal animations, install Better Perspective and
+Dishes look flat, like the game's own food. For meal animations, install Better Perspective and
 enable Dynamics.
 
 Right-click a table from [Furniture & Decor](../furnitureanddecor) with a dish to
@@ -271,9 +269,8 @@ ingredients from vanilla ingredients.
 says what each piece of storage takes. Give a new food a place there, so that players
 can keep it.
 
-[The held models](design/held.mjs) go into the Handcrafted resource pack, together
-with a list of the dishes that stand upright on a table. Run `tools/resourcepacks pack`
-after changing food models or animations.
+[The held models](design/held.mjs) rest for now, because every dish is flat in the
+hand and on a table. Run `tools/resourcepacks pack` after changing meal animations.
 
 ## Build and test
 

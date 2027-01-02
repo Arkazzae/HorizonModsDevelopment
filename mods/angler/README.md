@@ -12,8 +12,7 @@ The interface supports English and Polish.
 
 [Build the mod](#build-and-test) and [install](../../README.md#install)
 `dist/angler.hmod` on the host and every player's client. Rods and fish look
-flat in the hand, like the game's own. The
-[Handcrafted](../betterperspective#resource-packs) resource pack shows them in 3D.
+flat in the hand, like the game's own.
 Update clients and host together. The workbench uses version 3 of Angler's network protocol.
 
 **Before upgrading**, back up the world. Albums and records from earlier
@@ -37,9 +36,7 @@ eggs, the Glowing Lure and the Bucket of Glowing Fish.
 4. Hang a board on a full block face. Every five seconds it shows another
    record, the angler's name and the length. Adjacent boards show different records.
 
-The bobber flashes and dips at a bite. With Handcrafted enabled, it also swings
-from the rod in first person as you walk, jump and turn, the rod bends under
-tension and your free hand turns the reel. Other players see the standard bobber on the water.
+The bobber flashes and dips at a bite. Other players see the standard bobber on the water.
 
 ## Recipes
 
@@ -188,13 +185,12 @@ Run commands from the repository root.
 `dist/angler-models.zip` contains GLB meshes, PNG textures, and JSON models
 for the workbench and rod. Icons are also available in `dist/angler-icons.zip`.
 `dist/angler-rod-26.4.1.zip` replaces the standard rod before and after casting.
-Handcrafted includes this replacement.
 
 ## Asset sources
 
 [The generator](design/game.mjs) writes the resources and `mod/src/catalog.rs`.
 [The icons](design/icons.mjs) are drawn by hand, and [the held models](design/hands.mjs)
-go into the Handcrafted resource pack.
+rest for now, because everything in the hand is flat.
 Run it before using Cargo directly. The host resolves catches, upgrades and
 records. The fishing logic, world interactions, networking and UI live in `mod/src/`.
 

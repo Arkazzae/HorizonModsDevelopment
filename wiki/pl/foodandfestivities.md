@@ -215,7 +215,7 @@ z zawartością. Bez niego zostają w świecie i nic z nich nie ginie, ale się 
 Inny mod może dodać swoje schowki tagiem bloków `c:kitchen_storage`. Taki blok musi mieć
 block entity i standardowe capability `ITEMS`.
 
-<!-- growing-ingredients 6db9cb00 -->
+<!-- growing-ingredients eea85fa5 -->
 ### Uprawa składników
 
 Plon jest zarazem nasionem: sadzisz to, co zbierzesz. Użyj mączki kostnej albo poczekaj,
@@ -256,8 +256,7 @@ kostna działa na wszystkie te rośliny, tylko nie na cytryny, które jeszcze kw
 Nożyce zabierają trawę i liście akacji bez dodatkowego łupu.
 
 Cukierek bez końca znajdziesz w trybie kreatywnym. Dania są gotowe od razu. Wyglądają
-płasko, tak jak jedzenie w samej grze. Włącz paczkę zasobów
-[Handcrafted](../betterperspective#resource-packs), żeby w ręce i na stołach były w 3D.
+płasko, tak jak jedzenie w samej grze.
 Animacje jedzenia zobaczysz po zainstalowaniu Better Perspective i włączeniu Dynamics.
 
 Kliknij prawym przyciskiem stół z [Furniture & Decor](../furnitureanddecor), trzymając

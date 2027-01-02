@@ -1,26 +1,20 @@
-<!-- intro a4afbde6 -->
-Swobodna kamera z trzeciej osoby dla Horizon. Handcrafted dodaje modele 3D trzymanych przedmiotów. Dynamics animuje graczy w pierwszej i trzeciej osobie.
+<!-- intro c37cb350 -->
+Swobodna kamera z trzeciej osoby dla Horizon. Paczka zasobów Dynamics animuje graczy w pierwszej i trzeciej osobie.
 
 ![Widok z trzeciej osoby na gracza, który pije kakao przy kominku](../../docs/betterperspective.webp)
 
 *Zrzut ekranu z Horizon z modami [Skyreach](../skyreach) i [Furniture & Decor](../furnitureanddecor).*
 
-<!-- resource-packs 5bb481b3 -->
-## Paczki zasobów
+<!-- resource-pack 9f5162c3 -->
+## Paczka zasobów
 
-Skopiuj jeden albo oba pliki ZIP do folderu `resourcepacks/` klienta. Włącz je
-w **Opcje → Paczki zasobów**, w dowolnej kolejności. Zmiany widać, gdy gra
-ponownie wczyta zasoby.
+Skopiuj `dynamics.zip` do folderu `resourcepacks/` klienta i włącz ją
+w **Opcje → Paczki zasobów**. Zmiany widać, gdy gra ponownie wczyta zasoby.
 
-| Paczka | Co dodaje | Czego wymaga |
-| --- | --- | --- |
-| Handcrafted (`handcrafted.zip`) | 36 potraw i napojów z podstawowej gry w dowolnej ręce, dania z [Food & Festivities](../foodandfestivities) oraz wędki, osprzęt i ryby z modu [Angler](../angler). Ikony w ekwipunku wyglądają jak dawniej. | Żadnych modów |
-| Dynamics (`dynamics.zip`) | Ręce, ruch ciała, walka, używanie narzędzi, posiłki i gesty. Klient animuje przedmioty, które już masz. | Better Perspective |
-
-Gdy działają obie paczki, jedzenia ubywa z każdym kęsem, butelki się opróżniają,
-a porcje unoszą się z talerzy. Kamera działa także przy obu paczkach
-wyłączonych. Dodatkowe posiłki i napoje dostaniesz po zainstalowaniu
-[Food & Festivities](../foodandfestivities) u hosta i klientów.
+Dynamics dodaje ręce, ruch ciała, walkę, używanie narzędzi, posiłki i gesty.
+Animuje przedmioty, które już masz, płaskie jak w samej grze. Wymaga Better
+Perspective, a kamera działa też bez niej. Dodatkowe posiłki i napoje dostaniesz
+po zainstalowaniu [Food & Festivities](../foodandfestivities) u hosta i klientów.
 
 <!-- camera-and-controls 88cab5ab -->
 ## Kamera i sterowanie
@@ -107,28 +101,18 @@ Pięć ostatnich działa przy włączonej paczce **Dynamics**.
 | Szarpnięcie kamery przy ciosach | 60% | W trzeciej osobie o połowę słabsze |
 | Animacje jedzenia i picia | Włączone | Ruch rąk i ciała przy posiłkach i gestach |
 
-<!-- food-and-drinks 376212a4 -->
+<!-- food-and-drinks 5581456d -->
 ## Jedzenie i napoje
 
-Gdy włączysz obie paczki, w pierwszej osobie jedzenie trzymają ręce ze skinem
-twojej postaci. Przekąski znikają w trzech kęsach. Napoje się przechylają
-i ubywa ich, miski trzyma się oburącz, a z talerza wolna ręka bierze jedzenie.
-Tempo zależy od czasu używania przedmiotu. W trzeciej osobie głowa, ręce
-i łokcie twojej postaci podążają za posiłkiem. Trzymany model pozostaje wtedy
-cały.
+Z paczką Dynamics w pierwszej osobie jedzenie trzymają ręce ze skinem twojej
+postaci. Miskę podnoszą obie ręce, a napoje się przechylają. Tempo zależy od czasu
+używania przedmiotu. W trzeciej osobie głowa, ręce i łokcie twojej postaci
+podążają za posiłkiem. Jedzenie zachowuje swoją ikonę do ostatniego kęsa, tak jak
+w grze.
 
-| Pierwsza osoba | Trzecia osoba |
-| --- | --- |
-| ![Obie ręce trzymają miskę barszczu w kuchni](../../docs/betterperspective-borscht.webp) | ![Gracz podnosi pieroga z talerza do ust](../../docs/betterperspective-pierogi.webp) |
-
-Dynamics obejmuje 43 przedmioty z podstawowej gry, 51 z Food & Festivities
-i wszystkie 29 jadalnych zdobyczy z modu [Angler](../angler). Każda zachowuje
-kształt i wzór przez trzy kęsy.
-Ciasto pozostaje postawionym blokiem. Mikstury do picia mają w pierwszej osobie
-wspólną niebieską butelkę, a w trzeciej zachowują kolor z gry. Modele w dłoni
-pochodzą z Handcrafted. Paczka o wyższym priorytecie, która podmienia te same
-definicje przedmiotów, może je zastąpić.
-Po wyłączeniu animacji jedzenia i picia modele 3D zostają w dłoni.
+Dynamics obejmuje 43 przedmioty z podstawowej gry, 59 z Food & Festivities
+i wszystkie 29 jadalnych zdobyczy z modu [Angler](../angler). Ciasto pozostaje
+postawionym blokiem.
 
 <!-- feeding-and-equipment 98b27e85 -->
 ## Karmienie i ekwipunek

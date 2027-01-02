@@ -168,7 +168,7 @@ cargo +1.99.1 install --locked --git https://github.com/horizon-rust/horizon --r
 | Additional requirement | Where you need it |
 | --- | --- |
 | Node.js 24+ | All mods except Breakfall, Essentials, Hydroflow, Pulse, Sightline, Skyreach and Undersky |
-| Python 3.9+ | Better Perspective and its resource packs, Deepwild, Trailbound, Wardrobe, Furniture & Decor model archives, Angler model exports and selected Pulse tools |
+| Python 3.9+ | Better Perspective and its resource pack, Deepwild, Trailbound, Wardrobe, Furniture & Decor model archives, Angler model exports and selected Pulse tools |
 | Python 3.11+ and rsync | Skyreach. Its [shader tests](mods/skyreach#build-on-linux) also require `horizon-shader`. |
 | pkg-config and ALSA development headers | Voxtrail on Linux |
 
@@ -204,17 +204,15 @@ To share native mods, include the `horizon-native-mods` folder and
 export omits native archives. Extract the files directly into a fresh
 instance and build native mods before connecting.
 
-## Resource packs
+## Resource pack
 
-Run `tools/resourcepacks pack` with Node.js 24+ and Python 3.9+ to build both
-ZIPs. `tools/betterperspective pack` also builds them alongside the camera mod.
-Copy the ZIPs you want from `dist/` to the client's `resourcepacks/` folder
-and enable them in **Options → Resource Packs**.
+Run `tools/resourcepacks pack` with Node.js 24+ and Python 3.9+ to build
+**Dynamics**. `tools/betterperspective pack` also builds it alongside the camera mod.
+Copy `dist/dynamics.zip` to the client's `resourcepacks/` folder and enable it in
+**Options → Resource Packs**.
 
-- **Handcrafted** (`handcrafted.zip`) adds 3D models for held items: 36 foods and drinks of the game, the dishes of Food & Festivities and the rods and fish of Angler. It works on its own.
-- **Dynamics** (`dynamics.zip`) adds hand and body motion for tools, combat, meals and gestures. It requires [Better Perspective](mods/betterperspective#resource-packs).
-
-Enable both packs to see each bite and sip. The camera works with either pack or with both disabled.
+Dynamics adds hand and body motion for tools, combat, meals and gestures. It requires
+[Better Perspective](mods/betterperspective#resource-pack). The camera works without it.
 
 ## Settings
 

@@ -3,7 +3,7 @@
 
 ![Łowienie o wschodzie słońca z pomostu obok stołu wędkarskiego, z modem Skyreach](../../docs/angler.webp)
 
-<!-- your-first-catch ec9b41c3 -->
+<!-- your-first-catch 6882d6a3 -->
 ## Pierwsza ryba
 
 1. Weź do głównej ręki zwykłą lub bambusową wędkę. Jeśli chcesz, włóż przynętę do drugiej ręki. Kliknij prawym przyciskiem, żeby zarzucić. Rzut w odpowiednie łowisko zużywa jedną pasującą przynętę.
@@ -11,7 +11,7 @@
 3. Pierwsza ryba otwiera album. Użyj albumu ryb albo kliknij prawym przyciskiem tablicę rekordów. Kliknij nagłówek, żeby przełączyć się między swoimi rybami a rekordami świata. Strony przewracasz na dole. Brakujące wpisy podpowiadają, gdzie łowić.
 4. Powieś tablicę na pełnej ścianie bloku. Co pięć sekund pokazuje kolejny rekord, imię wędkarza i długość ryby. Tablice obok siebie pokazują różne rekordy.
 
-Przy braniu spławik błyska i zanurza się. Z włączoną paczką Handcrafted w widoku z pierwszej osoby kołysze się też na wędce, gdy idziesz, skaczesz i się obracasz. Wędka ugina się wtedy pod napięciem, a wolna ręka kręci kołowrotkiem. Inni gracze widzą na wodzie zwykły spławik.
+Przy braniu spławik błyska i zanurza się. Inni gracze widzą na wodzie zwykły spławik.
 
 <!-- recipes e2aee191 -->
 ## Receptury

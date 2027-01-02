@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the two optional client packs and check the contents of the actual ZIPs."""
+"""Build the optional client pack Dynamics and check the contents of the actual ZIPs.
+
+Handcrafted, the pack with 3D models for the hand, rests for now: every item is flat, as in the game.
+It is still put together and checked here, because the motion of the meals refers to its parts.
+"""
 import argparse
 import json
 import re
@@ -118,6 +122,5 @@ with ZipFile(items_path) as items, ZipFile(animation_path) as animations:
     check(items, animations)
 if args.action == 'pack':
     (repo / 'dist').mkdir(exist_ok=True)
-    for path in (items_path, animation_path):
-        copyfile(path, repo / 'dist' / path.name)
-        print('dist/' + path.name)
+    copyfile(animation_path, repo / 'dist' / animation_path.name)
+    print('dist/' + animation_path.name)
